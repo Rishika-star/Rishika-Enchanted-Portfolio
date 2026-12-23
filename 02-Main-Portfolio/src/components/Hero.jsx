@@ -1,11 +1,8 @@
-function Hero() {
+function Hero({ name, role }) {
   return (
-    <section>
-      <h1>Welcome to My Enchanted Castle!</h1>
-      <h2>I'm Rishika</h2>
-      <p>Aspiring Software Developer</p>
-
-      <button>Explore My Castle</button>
+    <section className="hero">
+      <h1>Hello, I'm {name}!</h1>
+      <p>{role}</p>
     </section>
   );
 }
