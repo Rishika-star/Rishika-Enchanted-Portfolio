@@ -1,28 +1,28 @@
 
+const stoneColors = [
+  "#66564a",
+  "#716052",
+  "#786858",
+  "#5e5045",
+  "#6b5a4d",
+  "#806e5d",
+];
+
 function StoneMasonry({
-  width = 14,
-  height = 10,
+  width = 10,
+  height = 8,
   position = [0, 0, 0],
-  blockWidth = 1.65,
-  blockHeight = 0.7,
-  depth = 0.18,
+  rotation = [0, 0, 0],
+  blockWidth = 1.4,
+  blockHeight = 0.65,
+  depth = 0.14,
 }) {
   const blocks = [];
-
   const rows = Math.ceil(height / blockHeight);
-
-  const stoneColors = [
-    "#66574b",
-    "#716052",
-    "#5e5045",
-    "#796858",
-    "#69594c",
-  ];
 
   for (let row = 0; row < rows; row++) {
     const offset = row % 2 === 0 ? 0 : blockWidth / 2;
-
-    const columns = Math.ceil(width / blockWidth) + 1;
+    const columns = Math.ceil(width / blockWidth) + 2;
 
     for (let col = -1; col < columns; col++) {
       const x =
@@ -32,11 +32,9 @@ function StoneMasonry({
         offset;
 
       if (
-        x + blockWidth / 2 > width / 2 ||
-        x - blockWidth / 2 < -width / 2
-      ) {
-        continue;
-      }
+        x - blockWidth / 2 < -width / 2 ||
+        x + blockWidth / 2 > width / 2
+      ) continue;
 
       const y =
         -height / 2 +
@@ -44,20 +42,14 @@ function StoneMasonry({
         blockHeight / 2;
 
       const shade =
-        (row * 7 + col * 3 + 20) %
-        stoneColors.length;
+        Math.abs(row * 7 + col * 3) % stoneColors.length;
 
-      blocks.push({
-        x,
-        y,
-        shade,
-        key: `${row}-${col}`,
-      });
+      blocks.push({ x, y, shade, key: `${row}-${col}` });
     }
   }
 
   return (
-    <group position={position}>
+    <group position={position} rotation={rotation}>
       {blocks.map((block) => (
         <mesh
           key={block.key}
@@ -66,16 +58,11 @@ function StoneMasonry({
           receiveShadow
         >
           <boxGeometry
-            args={[
-              blockWidth - 0.055,
-              blockHeight - 0.055,
-              depth,
-            ]}
+            args={[blockWidth - 0.045, blockHeight - 0.045, depth]}
           />
-
           <meshStandardMaterial
             color={stoneColors[block.shade]}
-            roughness={0.96}
+            roughness={0.95}
           />
         </mesh>
       ))}

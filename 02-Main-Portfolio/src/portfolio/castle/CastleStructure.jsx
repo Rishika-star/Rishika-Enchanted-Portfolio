@@ -1,52 +1,95 @@
 
 import CastleTower from "./CastleTower";
 import CastleFacade from "./CastleFacade";
-import CastleRoof from "./CastleRoof";
+import CircularStoneMasonry from "./CircularStoneMasonry";
+import TowerWindow from "./TowerWindow";
+import StoneMasonry from "./StoneMasonry";
+import RoyalBanner from "./RoyalBanner";
+import CastleStairs from "./CastleStairs";
 
 function CastleStructure() {
   return (
     <group>
 
-      {/* Main facade and connecting wings */}
+      {/* CENTRAL CASTLE */}
       <CastleFacade />
 
-      {/* Left grand tower */}
-      <CastleTower
-        position={[-10, 0, 0]}
-        height={10}
-        radius={2}
-      />
+      {/* GRAND ENTRANCE STAIRCASE */}
+<CastleStairs />
 
-      {/* Right grand tower */}
-      <CastleTower
-        position={[10, 0, 0]}
-        height={10}
-        radius={2}
-      />
+      {/* LEFT AND RIGHT CYLINDRICAL TOWERS */}
+      {[-1, 1].map((side) => {
+        const x = side * 8.1;
+        const z = 0.65;
 
-      {/* Rear central keep */}
+        return (
+          <group key={side}>
+
+            {/* Complete cylindrical tower */}
+            <CastleTower
+              position={[x, 0, z]}
+              height={12}
+              radius={2.2}
+            />
+
+            {/* Curved stone block detailing */}
+            <CircularStoneMasonry
+              position={[x, 0, z]}
+              radius={2.2}
+              height={11.7}
+            />
+
+            {/* Front Gothic tower window */}
+            <TowerWindow
+              position={[x, 6.0, 3.05]}
+              width={0.82}
+              height={1.85}
+            />
+
+            {/* Royal purple banner */}
+          <RoyalBanner
+  position={[x, 0.75, 3.2]}
+  width={1.35}
+  height={4.6}
+/>
+
+          </group>
+        );
+      })}
+
+      {/* REAR CENTRAL KEEP */}
       <mesh
         position={[0, 7, -5]}
         castShadow
         receiveShadow
       >
         <boxGeometry args={[9, 14, 5]} />
-
         <meshStandardMaterial
           color="#574a40"
           roughness={0.95}
         />
       </mesh>
 
-      {/* Rear keep roof */}
-   <CastleRoof
-  width={9}
-  depth={5.5}
-  height={4}
-  position={[0, 14, -5]}
-  color="#303441"
-  showGable={true}
-/>
+      {/* REAR KEEP WALL */}
+      <StoneMasonry
+        width={9}
+        height={13.9}
+        position={[0, 7, -7.57]}
+      />
+
+      <StoneMasonry
+        width={5}
+        height={13.9}
+        position={[-4.57, 7, -5]}
+        rotation={[0, -Math.PI / 2, 0]}
+      />
+
+      <StoneMasonry
+        width={5}
+        height={13.9}
+        position={[4.57, 7, -5]}
+        rotation={[0, Math.PI / 2, 0]}
+      />
 
     </group>
   );

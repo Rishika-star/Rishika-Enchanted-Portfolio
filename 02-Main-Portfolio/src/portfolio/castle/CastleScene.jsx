@@ -59,7 +59,7 @@ function TrackpadRotation() {
 function CastleScene() {
   return (
     <Canvas
-      shadows
+      
       camera={{
         position: [0, 13, 38],
         fov: 42,
@@ -71,13 +71,11 @@ function CastleScene() {
 
       <ambientLight intensity={0.65} />
 
-      <directionalLight
-        position={[10, 20, 15]}
-        intensity={2}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-      />
+    <directionalLight
+  position={[10, 20, 15]}
+  intensity={1.5}
+  castShadow={false}
+/>
 
       <pointLight
         position={[0, 8, 12]}
